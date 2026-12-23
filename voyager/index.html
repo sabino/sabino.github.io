@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b0a">
+<title>Which way is forward? · Felipe Sabino</title>
+<meta name="description" content="A playable camera-control regression from Never Odd or Even. Compare two controllers, run the tests and explore Felipe Sabino’s engineering work.">
+<link rel="canonical" href="https://sabino.pro/voyager/">
+<link rel="stylesheet" href="style.css">
+<header><a href="/" class="brand"><b>S/</b> Felipe Sabino</a><nav><a href="#experiment">Experiment</a><a href="#projects">Projects</a><a href="https://github.com/sabino/sabino.github.io/tree/master/voyager">Source ↗</a></nav></header>
+<main>
+<section id="experiment">
+<h1>Which way is forward?</h1>
+<p class="intro">Turn the camera and press W. Both characters move. At 90°, only one follows your view.</p>
+<div class="console">
+<div class="controls">
+<div class="orbit"><label for="angle">Camera <output id="degrees">90°</output></label><input type="range" min="0" max="360" step="15" value="90" id="angle"></div>
+<div class="keys" aria-label="Choose movement"><button data-input="a">A</button><button data-input="w">W</button><button data-input="s">S</button><button data-input="d">D</button></div>
+<button id="replay"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 2 14 8 3 14Z"/></svg>Replay input</button>
+</div>
+<div class="pair">
+<article><h2>World-relative <span>Original bug</span></h2><canvas width="1100" height="580" aria-label="World-relative controller"></canvas><div class="tests"></div></article>
+<article><h2>Camera-relative <span>Corrected</span></h2><canvas width="1100" height="580" aria-label="Camera-relative controller"></canvas><div class="tests"></div></article>
+</div>
+<div class="legend"><span>Expected path</span><span>Actual path</span><strong id="verdict" aria-live="polite"></strong></div>
+</div>
+<noscript>Enable JavaScript to run the comparison.</noscript>
+</section>
+<section class="story">
+<h2>The bug that passed</h2>
+<div><p>In an early build of <i>Never Odd or Even</i>, I could turn the camera down a corridor, press W and walk sideways. Our checks confirmed that the camera turned and the character moved. Neither checked that the two agreed.</p>
+<p>This interactive reconstruction isolates the flat-floor case. Each key runs a fresh step from the center. At 0° both controllers agree. Try 180° to make the original walk backward. In the game, gravity could also rotate, so the fix had to work on walls and ceilings.</p>
+<details><summary>How the tests work</summary>
+<p>The first check asks whether the character left the origin. The second projects the final displacement onto the camera’s right and forward axes, then compares that direction with the input. A dot product close to 1 means alignment. Zero means sideways, and −1 means backward.</p>
+<pre id="metrics"></pre>
+<a href="controller.js">Read the controller and assertions ↗</a></details></div>
+</section>
+<section class="story"><h2>Could an agent spot it?</h2><div><p>My proposed Voyager experiment starts with a playable build, ordinary controls and a short description of what the player expects. Before reading the code, the agent must produce a replay that shows the mismatch.</p><p>I’d include working builds with intentionally fixed directions, then compare agent reports with first-time players. I’d count reproduced faults, false alarms and fixes that survive camera angles the agent never saw.</p></div></section>
+<section id="projects"><h2>Selected engineering work</h2>
+<p>Other places where I’ve had to check what a system actually does.</p>
+<div class="list">
+<a href="https://github.com/sabino/Doom64KB#performance-work"><b>Doom64KB</b><span>Measured a 6.60% high-detail throughput gain across six fixed views in the GnGeo emulator. The benchmark separates rendering from simulation.</span></a>
+<a href="/DoomGeo/"><b>DoomGeo</b><span>Explored how to draw a first-person world with the Neo Geo’s sprite hardware and a tight memory budget.</span></a>
+<a href="/smbneo/"><b>SMBNeo</b><span>Adapted a C platformer port for Neo Geo hardware. Try the browser build with your own game data.</span></a>
+<a href="https://github.com/sabino/road2-native-revival"><b>Road Fighter 2000</b><span>Translated a DOS game runtime to C and SDL2. Automated checks cover six stages, crashes, fuel pickups and save recovery.</span></a>
+<div><b>KwonHo</b><span>Investigated camera positioning and character mesh deformation in a legacy game client. A remaining foot artifact showed where the reconstruction still fell short.</span></div>
+<a href="https://github.com/sabino/dxt"><b>dxt</b><span>Built a native transformation engine in Zig that runs a growing subset of dbt projects. Compatibility is tracked command by command.</span></a>
+<a href="https://github.com/LibreMotor"><b>LibreMotor</b><span>Tested an Android vehicle hub and its web dashboard, including signed upgrade paths and trip displays.</span></a>
+<a href="https://judite.app/"><b>Judite</b><span>Worked on legal drafting inside an AI conversation and a library where users can revisit saved drafts.</span></a>
+</div></section>
+</main>
+<footer><a href="/">Sabino Software ↗</a><a href="https://github.com/sabino">GitHub ↗</a></footer>
+<script src="scene.js" type="module"></script>
+</html>
