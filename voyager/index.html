@@ -3,14 +3,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b0a">
-<title>Which way is forward? · Felipe Sabino</title>
-<meta name="description" content="A playable camera-control regression from Never Odd or Even. Compare two controllers, run the tests and explore Felipe Sabino’s engineering work.">
+<title>Vela, Linux games and Codex on the first iPad mini · Felipe Sabino</title>
+<meta name="description" content="Explore Vela on a 512 MiB iPad mini, a proposal for testing AI-built games on real hardware and a playable camera-control experiment.">
 <link rel="canonical" href="https://sabino.pro/voyager/">
-<link rel="stylesheet" href="style.css">
-<header><a href="/" class="brand"><b>S/</b> Felipe Sabino</a><nav><a href="#experiment">Experiment</a><a href="#projects">Projects</a><a href="https://github.com/sabino/sabino.github.io/tree/master/voyager">Source ↗</a></nav></header>
+<link rel="stylesheet" href="style.css?v=2">
+<header><a href="/" class="brand"><b>S/</b> Felipe Sabino</a><nav><a href="#experiment">Camera demo</a><a href="#projects">Projects</a><a href="https://github.com/sabino/sabino.github.io/tree/master/voyager">Source ↗</a></nav></header>
 <main>
+<section class="feature">
+<div>
+<h1>Vela on the first iPad&nbsp;mini</h1>
+<p class="intro">I built a touch desktop for Cascadia Linux with a native ARMv7 build of Codex, an app store and games. The entire tablet has 512 MiB of RAM.</p>
+<p>From iOS 9.3.5, my Vela manager starts Linux. From the Linux desktop, I can ask Codex to build a touch app, test it and install it on Home. The tools run on the tablet. Model requests go online.</p>
+<div class="links"><a href="/vela/">Explore Vela ↗</a><a href="#experiment">Play the camera demo ↓</a></div>
+</div>
+<figure>
+<div class="device"><img id="screen" src="/vela/images/home.png" alt="Vela Home with a Codex widget, apps and dock" width="1024" height="768" fetchpriority="high"></div>
+<div class="views" aria-label="Vela screenshots">
+<button aria-pressed="true" data-image="home" data-alt="Vela Home with a Codex widget, apps and dock">Home</button>
+<button aria-pressed="false" data-image="vela-manager" data-alt="Vela manager in iOS with the Linux startup control">iOS</button>
+<button aria-pressed="false" data-image="codex" data-alt="Codex workspace with the Build an app shortcut">Codex</button>
+<button aria-pressed="false" data-image="glow" data-alt="Glow puzzle board with touch controls">Glow</button>
+<button aria-pressed="false" data-image="board-wide" data-alt="Freeform drawing canvas with multicolored strokes">Draw</button>
+</div>
+<figcaption>Vela guide screenshots · Select a view above</figcaption>
+</figure>
+</section>
+<section class="story"><h2>Can an agent ship a game on this tablet?</h2>
+<div><p>I’d ask GPT-Ada to build a touch game for Vela, measure frame times on the iPad and fix the first problem a player encounters. Can you drag a piece without stutter? Does a second finger interrupt the first? If you switch to Codex and back, is the board still there?</p>
+<p>Vela already gives me a way to check each layer. These are results from separate tests.</p>
+<dl>
+<dt>Graphics on the iPad</dt><dd>In Vela’s video browser, redrawing the whole view made scrolling uneven. Caching rendered rows brought the 90th percentile interval between display updates from 136–187 ms to 25–26 ms across six swipes. That measurement includes the compositor and pointer.</dd>
+<dt>Game logic on host and ARM</dt><dd>The tests covered 999 solvable Glow boards, 50 shuffles of Pairs and win, draw and restart cases in Trio. A valid board still tells me little about how a drag feels.</dd>
+<dt>Games on the iPad</dt><dd>SuperTux paused at Home and released its on-screen controls. Neverball and Numpty Physics also paused in the background. These checks covered the app lifecycle. Playing by touch is a separate test.</dd>
+</dl>
+<div class="links"><a href="https://github.com/sabino/vela/blob/main/VERIFICATION.md">Read the test records ↗</a><a href="/vela/sdk.html">Touch SDK ↗</a><a href="https://github.com/sabino/vela">Vela source ↗</a></div>
+</div></section>
 <section id="experiment">
-<h1>Which way is forward?</h1>
+<h2>Which way is forward?</h2>
 <p class="intro">Turn the camera and press W. Both characters move. At 90°, only one follows your view.</p>
 <div class="console">
 <div class="controls">
@@ -37,8 +66,10 @@
 </section>
 <section class="story"><h2>Could an agent spot it?</h2><div><p>My proposed Voyager experiment starts with a playable build, ordinary controls and a short description of what the player expects. Before reading the code, the agent must produce a replay that shows the mismatch.</p><p>I’d include working builds with intentionally fixed directions, then compare agent reports with first-time players. I’d count reproduced faults, false alarms and fixes that survive camera angles the agent never saw.</p></div></section>
 <section id="projects"><h2>Selected engineering work</h2>
-<p>Other places where I’ve had to check what a system actually does.</p>
+<p>From iPhone OS on a PinePhone to a Neo Geo framebuffer.</p>
 <div class="list">
+<a href="/ios/"><b>iPhone OS Research Atlas</b><span>Documented how early iPhone OS handles boot, memory, graphics and input. The atlas separates original iPod behavior, emulation and physical PinePhone tests.</span></a>
+<a href="https://github.com/sabino/applehv"><b>AppleHV</b><span>Adapted XNU to run iPhone OS on the original PinePhone. A physical test followed a photo from capture through shutdown and a cold boot back to the saved image.</span></a>
 <a href="https://github.com/sabino/Doom64KB#performance-work"><b>Doom64KB</b><span>Measured a 6.60% high-detail throughput gain across six fixed views in the GnGeo emulator. The benchmark separates rendering from simulation.</span></a>
 <a href="/DoomGeo/"><b>DoomGeo</b><span>Explored how to draw a first-person world with the Neo Geo’s sprite hardware and a tight memory budget.</span></a>
 <a href="/smbneo/"><b>SMBNeo</b><span>Adapted a C platformer port for Neo Geo hardware. Try the browser build with your own game data.</span></a>
@@ -51,4 +82,5 @@
 </main>
 <footer><a href="/">Sabino Software ↗</a><a href="https://github.com/sabino">GitHub ↗</a></footer>
 <script src="scene.js" type="module"></script>
+<script type="module" src="gallery.js"></script>
 </html>
